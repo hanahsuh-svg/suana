@@ -830,6 +830,10 @@
     .acct .mkt-sw i { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: left .15s; }
     .acct[data-mkt="on"] .mkt-sw { background: #0f172a; }
     .acct[data-mkt="on"] .mkt-sw i { left: 19px; }
+    .acct .mkt-alert { display:none; position:absolute; inset:0; background:rgba(15,23,42,.35); border-radius:inherit; align-items:center; justify-content:center; z-index:20; padding:16px; }
+    .acct .mkt-alert-box { background:#fff; border-radius:12px; padding:20px 20px 16px; max-width:300px; width:100%; box-shadow:0 10px 30px rgba(15,23,42,.25); }
+    .acct .mkt-alert-msg { font-size:13px; color:#0f172a; line-height:1.6; margin:0 0 16px; word-break:keep-all; }
+    .acct .mkt-alert-btns { display:flex; justify-content:flex-end; }
     .acct .mkt-on-t, .acct .mkt-off-t { display: none; }
     .acct[data-mkt="on"] .mkt-on-t, .acct[data-mkt="off"] .mkt-off-t { display: block; }
     .acct-stage { background: #e2e8f0; border-radius: 12px; padding: 28px 16px; display: flex; justify-content: center; }
@@ -3132,7 +3136,7 @@ for await (const chunk of stream) {
                   </div>
                 </div>
               </div>
-              <div class="mm-note mm-note-out">📝 <b>C-09 계정 설정 · 프로필</b><ul class="mm-ul"><li>프로필 메뉴 › 계정 설정으로 여는 모달</li><li>이름: 고치면 옆에 [저장] 노출. 이메일: 변경 불가(읽기 전용)</li><li>마케팅 정보 수신: 토글로 즉시 동의 · 철회 저장. [전문 보기] → A-08-1</li><li>처리 결과는 저장할 때 화면 안내로 알림(메일 없음). 안내에는 전송자 명칭, 처리 일자, 동의 또는 철회 사실을 넣음. 처리 일자는 토글 아래 동의일 / 거부일로도 남음</li><li>화면 안내 문구<table style="border-collapse:collapse;font-size:11px;margin:4px 0;width:100%"><tr><th style="border:1px solid #e2e8f0;padding:4px 6px;background:#f8fafc;text-align:left;white-space:nowrap">경우</th><th style="border:1px solid #e2e8f0;padding:4px 6px;background:#f8fafc;text-align:left;white-space:nowrap">한국어</th><th style="border:1px solid #e2e8f0;padding:4px 6px;background:#f8fafc;text-align:left;white-space:nowrap">English</th></tr><tr><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal"><b>동의</b></td><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal">2026년 12월 2일에 요청하신 MoFAC 마케팅 정보 수신 동의가 처리되었어요.</td><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal">Your request on Dec 2, 2026 to receive MoFAC marketing emails has been processed.</td></tr><tr><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal"><b>철회</b></td><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal">2026년 12월 2일에 요청하신 MoFAC 마케팅 정보 수신 철회가 처리되었어요.</td><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal">Your request on Dec 2, 2026 to stop receiving MoFAC marketing emails has been processed.</td></tr></table></li><li>날짜는 처리한 날로 바뀜. 안내는 [확인]을 눌러 닫는 얼럿으로</li><li>연결 계정은 보안 탭 “계정 연결”로 옮김</li></ul></div>
+              <div class="mm-note mm-note-out">📝 <b>C-09 계정 설정 · 프로필</b><ul class="mm-ul"><li>프로필 메뉴 › 계정 설정으로 여는 모달</li><li>이름: 고치면 옆에 [저장] 노출. 이메일: 변경 불가(읽기 전용)</li><li>마케팅 정보 수신: 토글로 즉시 동의 · 철회 저장. [전문 보기] → A-08-1</li><li>처리 결과는 저장할 때 화면 안내로 알림(메일 없음). 안내에는 전송자 명칭, 처리 일자, 동의 또는 철회 사실을 넣음. 처리 일자는 토글 아래 동의일 / 거부일로도 남음</li><li>화면 안내 문구<table style="border-collapse:collapse;font-size:11px;margin:4px 0;width:100%"><tr><th style="border:1px solid #e2e8f0;padding:4px 6px;background:#f8fafc;text-align:left;white-space:nowrap">경우</th><th style="border:1px solid #e2e8f0;padding:4px 6px;background:#f8fafc;text-align:left;white-space:nowrap">한국어</th><th style="border:1px solid #e2e8f0;padding:4px 6px;background:#f8fafc;text-align:left;white-space:nowrap">English</th></tr><tr><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal"><b>동의</b></td><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal">2026년 12월 2일에 요청하신 MoFAC 마케팅 정보 수신 동의가 처리되었어요.</td><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal">Your request on Dec 2, 2026 to receive MoFAC marketing emails has been processed.</td></tr><tr><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal"><b>철회</b></td><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal">2026년 12월 2일에 요청하신 MoFAC 마케팅 정보 수신 철회가 처리되었어요.</td><td style="border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;white-space:normal">Your request on Dec 2, 2026 to stop receiving MoFAC marketing emails has been processed.</td></tr></table></li><li>날짜는 처리한 날로 바뀜. 안내는 [확인]을 눌러 닫는 얼럿으로 — 프로토타입: 토글을 누르면 오늘 날짜로 얼럿이 뜨고 동의일 / 거부일도 바뀜</li><li>연결 계정은 보안 탭 “계정 연결”로 옮김</li></ul></div>
             </div>
 
             <!-- C-10 계정 설정 — 보안 (9/29) -->
@@ -5492,7 +5496,21 @@ for await (const chunk of stream) {
     function acctRoot(el){ return el.closest('.acct'); }
     function acctTab(el, t){ acctRoot(el).dataset.tab = t; }
     function acctSetK(el, k, v){ acctRoot(el).dataset[k] = v; }
-    function acctMkt(el){ const r = acctRoot(el); r.dataset.mkt = r.dataset.mkt === 'on' ? 'off' : 'on'; }
+    function acctMkt(el){
+      const r = acctRoot(el); const on = r.dataset.mkt !== 'on'; r.dataset.mkt = on ? 'on' : 'off';
+      const d = new Date(); const y = d.getFullYear(), m = d.getMonth()+1, dd = d.getDate();
+      const dot = y + '.' + String(m).padStart(2,'0') + '.' + String(dd).padStart(2,'0');
+      r.querySelectorAll(on ? '.mkt-on-t' : '.mkt-off-t').forEach(t => { t.textContent = (on ? '동의일 ' : '거부일 ') + dot; });
+      const msg = y + '년 ' + m + '월 ' + dd + '일에 요청하신 MoFAC 마케팅 정보 수신 ' + (on ? '동의' : '철회') + '가 처리되었어요.';
+      let a = r.querySelector('.mkt-alert');
+      if (!a) {
+        a = document.createElement('div'); a.className = 'mkt-alert';
+        a.innerHTML = '<div class="mkt-alert-box"><p class="mkt-alert-msg"></p><div class="mkt-alert-btns"><button class="wf-btn wf-btn-dark text-xs w-auto px-5" type="button">확인</button></div></div>';
+        a.querySelector('button').onclick = () => { a.style.display = 'none'; };
+        r.appendChild(a);
+      }
+      a.querySelector('.mkt-alert-msg').textContent = msg; a.style.display = 'flex';
+    }
     function openMktModal(){ document.getElementById('mkt-modal').classList.remove('hidden'); }
     function closeMktModal(){ document.getElementById('mkt-modal').classList.add('hidden'); }
     function cmpSet(k, v, btn){
