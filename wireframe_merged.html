@@ -3014,19 +3014,29 @@ for await (const chunk of stream) {
 #c-07-stream .st-replay{font-size:11px;font-weight:700;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
 #c-07-stream .st-hide{display:none}
 #c-07-stream .st-toggle{border:none;background:none;padding:0;cursor:pointer}
+#c-07-stream .st-stat{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px}
+#c-07-stream .st-stat .t{font-weight:400;color:#94a3b8}
+#c-07-stream .st-logo{width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,#3579F6,#60a5fa);position:relative;flex-shrink:0;animation:stLogo 1.4s ease-in-out infinite}
+#c-07-stream .st-logo:after{content:'m';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:800;line-height:1}
+#c-07-stream .st-logo.off{animation:none;opacity:0}
+@keyframes stLogo{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.8) rotate(90deg)}}
+#c-07-stream .st-fold{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#475569;border:none;background:none;padding:0;cursor:pointer}
+#c-07-stream .st-fold .t{font-weight:400;color:#94a3b8}
+#c-07-stream .st-fold .c{margin-left:4px;color:#64748b;font-weight:400}
+#c-07-stream .st-fold.no{cursor:default}
 </style>
                 <div class="wf-card">
-                  <div class="wf-header"><span class="flex items-center gap-2">C-07 응답 진행 상태 <span class="text-xs text-slate-400 font-normal">추론 전 → 추론 중 → 답변 중</span></span></div>
+                  <div class="wf-header"><span class="flex items-center gap-2">C-07 응답 진행 상태 <span class="text-xs text-slate-400 font-normal">응답 준비 중 → 생각 중 → 답변 중 → 완료</span></span></div>
                   <div class="wf-body p-6 space-y-6">
                     <div class="st-demo">
   <div class="flex items-center justify-between mb-2"><div class="st-cap" style="margin:0">애니메이션 예시 — 요청부터 완료까지 (약 9초)</div><button class="st-replay" onclick="stPlay()">↻ 다시 보기</button></div>
   <div class="st-box"><div class="st-user"><div>환불 정책을 3줄로 요약해줘.</div></div><div class="st-model">GLM 5.3</div><div id="st-live"></div></div>
-  <div class="st-steps"><span data-s="1">① 대기</span><span data-s="2">② 추론 중</span><span data-s="3">③ 답변 중</span><span data-s="4">완료</span></div>
+  <div class="st-steps"><span data-s="1">① 응답 준비 중</span><span data-s="2">② 생각 중</span><span data-s="3">③ 답변 중</span><span data-s="4">④ 완료</span></div>
 </div>
-                    <div class="st-grid"><div><div class="st-cap">① 첫 토큰 전 (대기)</div><div class="st-box"><div class="st-user"><div>환불 정책을 3줄로 요약해줘.</div></div><div class="st-model">GLM 5.3</div><div class="st-ans"><span class="st-dots"><i></i><i></i><i></i></span></div><span class="st-stop">■ 중지</span></div></div><div><div class="st-cap">② 추론 중 (추론 조각이 오는 모델)</div><div class="st-box"><div class="st-user"><div>환불 정책을 3줄로 요약해줘.</div></div><div class="st-model">GLM 5.3</div><button class="st-toggle st-think" onclick="var b=this.nextElementSibling;var f=b.nextElementSibling;b.classList.toggle('st-hide');f.classList.toggle('st-hide');this.querySelector('.c').textContent=f.classList.contains('st-hide')?'▸':'▾'"><span class="c">▸</span><span class="st-shimmer">생각 중…</span><span class="t">2.1초</span></button><div class="st-peek">환불 조건, 접수 경로, 1년 제한을 한 줄씩…</div><div class="st-rsfull st-hide">사용자가 환불 정책을 3줄로 요약해 달라고 했다. 환불 조건, 접수 경로와 기간, 1년 제한을 한 줄씩…</div><span class="st-stop">■ 중지</span></div></div><div><div class="st-cap">③ 답변 중</div><div class="st-box"><div class="st-user"><div>환불 정책을 3줄로 요약해줘.</div></div><div class="st-model">GLM 5.3</div><div class="st-think"><span>▸</span>추론 과정 <span class="t">· 3.5초 동안 생각함</span></div><div class="st-ans">1) 사용하지 않은 크레딧은 환불을 요청할 수 있어요.<br>2) help 메일로 접수하면<span class="st-caret"></span></div><span class="st-stop">■ 중지</span></div></div><div><div class="st-cap">④ 추론 조각이 안 오는 모델</div><div class="st-box"><div class="st-user"><div>환불 정책을 3줄로 요약해줘.</div></div><div class="st-model">GLM 5.3</div><div class="st-think"><span class="st-shimmer">생각 중…</span><span class="t">2.1초</span></div><div class="st-ans"><span class="st-dots"><i></i><i></i><i></i></span></div><div class="st-meta">완료 후: TTFT <b>—</b> • <b>76.1</b> tok/s • <b>$0.0004</b></div></div></div></div>
+                    <div class="st-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><div class="st-cap">① 응답 준비 중 (첫 토큰 전)</div><div class="st-box"><div class="st-user"><div>환불 정책을 3줄로 요약해줘.</div></div><div class="st-model">GLM 5.3</div><div class="st-stat"><span class="st-shimmer">응답 준비 중…</span><span class="t">0.8초</span></div><span class="st-stop">■ 중지</span></div></div><div><div class="st-cap">② 생각 중 (추론 토큰이 오는 동안)</div><div class="st-box"><div class="st-user"><div>환불 정책을 3줄로 요약해줘.</div></div><div class="st-model">GLM 5.3</div><div class="st-stat"><span class="st-shimmer">생각 중…</span><span class="t">2.6초</span></div><span class="st-stop">■ 중지</span></div></div><div><div class="st-cap">③ 답변 중</div><div class="st-box"><div class="st-user"><div>환불 정책을 3줄로 요약해줘.</div></div><div class="st-model">GLM 5.3</div><div class="st-stat"><button class="st-fold" onclick="var r=this.nextElementSibling||this.parentElement.nextElementSibling;r.classList.toggle('st-hide');this.querySelector('.c').textContent=r.classList.contains('st-hide')?'⌄':'⌃'">추론 과정 <span class="t">· 3.7초 동안 생각함</span><span class="c">⌄</span></button></div><div class="st-rsfull st-hide">사용자가 환불 정책을 3줄로 요약해 달라고 했다. 환불 조건, 접수 경로와 기간, 1년 제한을 한 줄씩 정리하고 존댓말로 쓴다.</div><div class="st-ans">1) 사용하지 않은 크레딧은 환불을 요청할 수 있어요.<br>2) help 메일로 접수하면<span class="st-caret"></span></div><span class="st-stop">■ 중지</span></div></div><div><div class="st-cap">④ 완료</div><div class="st-box"><div class="st-user"><div>환불 정책을 3줄로 요약해줘.</div></div><div class="st-model">GLM 5.3</div><button class="st-fold" onclick="var r=this.nextElementSibling||this.parentElement.nextElementSibling;r.classList.toggle('st-hide');this.querySelector('.c').textContent=r.classList.contains('st-hide')?'⌄':'⌃'">추론 과정 <span class="t">· 3.7초 동안 생각함</span><span class="c">⌄</span></button><div class="st-rsfull st-hide">사용자가 환불 정책을 3줄로 요약해 달라고 했다. 환불 조건, 접수 경로와 기간, 1년 제한을 한 줄씩 정리하고 존댓말로 쓴다.</div><div class="st-ans">1) 사용하지 않은 크레딧은 환불을 요청할 수 있어요.<br>2) help 메일로 접수하면 3~5영업일 안에 카드로 돌려드려요.<br>3) 결제 후 1년이 지나면 환불이 어려워요.</div><div class="st-meta">TTFT <b>1.2s</b> • <b>58.0</b> tok/s • <b>$0.0004</b> ⓘ</div></div></div><div><div class="st-cap">⑤ 추론 조각이 안 오는 모델 · 진행 중</div><div class="st-box"><div class="st-user"><div>환불 정책을 3줄로 요약해줘.</div></div><div class="st-model">GLM 5.3</div><div class="st-stat"><span class="st-shimmer">생각 중…</span><span class="t">2.6초</span></div><span class="st-stop">■ 중지</span></div></div><div><div class="st-cap">⑤ 추론 조각이 안 오는 모델 · 완료</div><div class="st-box"><div class="st-user"><div>환불 정책을 3줄로 요약해줘.</div></div><div class="st-model">GLM 5.3</div><div class="st-fold no"><span class="t">3.7초 동안 생각함</span></div><div class="st-ans">1) 사용하지 않은 크레딧은 환불을 요청할 수 있어요.<br>2) help 메일로 접수하면 3~5영업일 안에 카드로 돌려드려요.<br>3) 결제 후 1년이 지나면 환불이 어려워요.</div><div class="st-meta">TTFT <b>—</b> • <b>76.1</b> tok/s • <b>$0.0004</b> ⓘ</div></div></div></div>
                   </div>
                 </div>
-                <div class="mm-note mm-note-out">📝 <b>C-07 응답 진행 상태</b><ul class="mm-ul"><li>① 첫 토큰 전: 답변 자리에 점 애니메이션, 전송 버튼은 [■ 중지]</li><li>② 추론 중: 첫 추론 토큰이 오면 바로 “생각 중… N초”와 경과 타이머(0.1초 단위). 추론 텍스트는 접힌 채 마지막 한 줄만 흐리게 실시간 표시, 누르면 펼쳐서 전체 확인</li><li>③ 답변 중: 첫 답변 토큰이 오면 추론 칸을 “추론 과정 · N초 동안 생각함”으로 접고 답변을 이어서 스트리밍(커서 깜빡임)</li><li>완료: [■ 중지]가 전송 버튼으로 돌아오고, 응답 메타(TTFT • tok/s • 비용 ⓘ)는 완료 후에만 표시</li><li>④ 추론 조각이 안 오는 모델(추론 모델인데 개수만 옴): 요청 직후부터 “생각 중… N초”만 보이다 답변으로 넘어감. 펼칠 추론 텍스트 없음, 완료 후 TTFT는 “—” (#127)</li><li>추론 모델이 아니면 ②를 건너뛰고 ① → ③</li></ul></div>
+                <div class="mm-note mm-note-out">📝 <b>C-07 응답 진행 상태</b><ul class="mm-ul"><li>따로 도는 아이콘 · 로고 애니메이션은 없음 — 단계마다 움직이는 요소 하나: ①② 반짝이는 상태 글자 + 올라가는 초 ③ 흘러나오는 답변 + 커서. 완료 때 갑자기 사라지는 요소가 없게</li><li>경과 시간은 요청을 보낸 시점부터 하나의 타이머로 셈(0.1초 단위) — 단계 문구만 바뀌고 숫자는 이어짐</li><li>① 응답 준비 중: 첫 토큰 전, “응답 준비 중…” 글자 반짝임 + N초, 전송 버튼은 [■ 중지]</li><li>② 생각 중: 첫 추론 토큰이 오면 “생각 중… N초”(글자 반짝임). 추론 텍스트는 생각 중에는 항상 접혀 있음(미리보기 · 펼치기 없음) — 답변이 시작된 뒤 “추론 과정 · N초 동안 생각함 ⌄”에서 펼쳐 봄</li><li>③ 답변 중: 첫 답변 토큰이 오면 추론 칸을 “추론 과정 · N초 동안 생각함 ⌄”로 접고(펼침 화살표는 뒤, 펼치면 ⌃)(N = 요청 → 첫 답변 토큰, 이후 고정) 답변 스트리밍(커서 깜빡임)</li><li>④ 완료: 커서가 사라지고 [■ 중지]가 전송 버튼으로 돌아오고, 응답 메타(TTFT • tok/s • 비용 ⓘ)는 완료 후에만 표시. “추론 과정 … ⌄”를 누르면 추론 텍스트 전체</li><li>⑤ 추론 조각이 안 오는 모델(추론 모델인데 개수만 옴): 요청 직후부터 “생각 중… N초”(① 없음), 완료 후 “N초 동안 생각함”만 — 펼칠 내용이 없어 화살표 없음, 누를 수 없음. TTFT는 “—” (#127)</li><li>OBT 모델은 모두 추론 모델 — 비추론 모델 처리는 추가될 때 정함</li></ul></div>
               </div>
 
 
@@ -6136,21 +6146,25 @@ for await (const chunk of stream) {
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');}
   window.stPlay=function(){
     clear(); var box=document.getElementById('st-live'); if(!box) return; var t0=Date.now();
+    function sec(){return ((Date.now()-t0)/1000).toFixed(1)+'초';}
+    function tick(){timers.push(setInterval(function(){var e=document.getElementById('st-sec'); if(e) e.textContent=sec();},100));}
     step(1);
-    box.innerHTML='<div class="st-ans"><span class="st-dots"><i></i><i></i><i></i></span></div><span class="st-stop">■ 중지</span>';
+    box.innerHTML='<div class="st-stat"><span class="st-shimmer">응답 준비 중…</span><span class="t" id="st-sec">0.0초</span></div><span class="st-stop">■ 중지</span>';
+    tick();
     timers.push(setTimeout(function(){
-      step(2); var ts=Date.now(), i=0;
-      box.innerHTML='<div class="st-think"><span>▸</span><span class="st-shimmer">생각 중…</span><span class="t" id="st-sec">0.0초</span></div><div class="st-peek" id="st-peek"></div><span class="st-stop">■ 중지</span>';
-      timers.push(setInterval(function(){var e=document.getElementById('st-sec'); if(e) e.textContent=((Date.now()-ts)/1000).toFixed(1)+'초';},100));
-      timers.push(setInterval(function(){i=Math.min(RS.length,i+2); var e=document.getElementById('st-peek'); if(e) e.textContent=RS.slice(Math.max(0,i-34),i);},80));
+      clear(); step(2); var i=0;
+      box.innerHTML='<div class="st-stat"><span class="st-shimmer">생각 중…</span><span class="t" id="st-sec">'+sec()+'</span></div><span class="st-stop">■ 중지</span>';
+      tick();
       timers.push(setTimeout(function(){
-        clear(); step(3); var secs=((Date.now()-ts)/1000).toFixed(1), j=0;
-        box.innerHTML='<div class="st-think"><span>▸</span>추론 과정 <span class="t">· '+secs+'초 동안 생각함</span></div><div class="st-ans" id="st-ans"></div><span class="st-stop">■ 중지</span>';
+        clear(); step(3); var secs=sec(), j=0;
+        var fold='<button class="st-fold" onclick="var r=this.nextElementSibling||this.parentElement.nextElementSibling;r.classList.toggle(\'st-hide\');this.querySelector(\'.c\').textContent=r.classList.contains(\'st-hide\')?\'⌄\':\'⌃\'">추론 과정 <span class="t">· '+secs+' 동안 생각함</span><span class="c">⌄</span></button><div class="st-rsfull st-hide">'+esc(RS)+'</div>';
+        box.innerHTML='<div class="st-stat">'+fold.replace('</button>','</button></div>')+'<div class="st-ans" id="st-ans"></div><span class="st-stop" id="st-stp">■ 중지</span>';
         timers.push(setInterval(function(){
           j=Math.min(ANS.length,j+2); var e=document.getElementById('st-ans'); if(e) e.innerHTML=esc(ANS.slice(0,j))+(j<ANS.length?'<span class="st-caret"></span>':'');
           if(j>=ANS.length){
-            clear(); step(4); 
-            box.innerHTML=box.innerHTML.replace(/<span class="st-stop">.*?<\/span>/,'')+'<div class="st-meta">TTFT <b>1.2s</b> • <b>58.0</b> tok/s • <b>$0.0004</b> ⓘ</div>';
+            clear(); step(4);
+            var sp=document.getElementById('st-stp'); if(sp) sp.remove();
+            box.insertAdjacentHTML('beforeend','<div class="st-meta">TTFT <b>1.2s</b> • <b>58.0</b> tok/s • <b>$0.0004</b> ⓘ</div>');
           }
         },45));
       },3500));
